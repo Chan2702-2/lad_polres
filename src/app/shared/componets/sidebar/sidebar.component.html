@@ -1,0 +1,100 @@
+<div class="h-screen w-48 bg-white border-r border-gray-300 flex flex-col">
+  <!-- Header: Logo + Search -->
+  <div class="p-4">
+    <!-- Logo -->
+    <div class="flex items-center mb-4">
+      <img src="assets/logo-polres.png" alt="Logo Polres" class="h-16 w-16 mr-3">
+      <span class="text-3xl font-bold text-gray-800">Polres</span>
+    </div>
+
+    <!-- Search bar sejajar kanan -->
+    <div class="flex items-center">
+      <svg class="h-5 w-5 text-gray-400 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7 7 0 1110.65 4a7 7 0 016.36 12.65z"/>
+      </svg>
+      <input type="text" placeholder="Search..." class="w-full border border-gray-200 rounded px-3 py-1 focus:outline-none focus:ring-1 focus:ring-sky-500">
+    </div>
+  </div>
+
+  <!-- Garis pembatas -->
+  <hr class="border-gray-300">
+
+  <!-- Menu -->
+  <nav class="flex-1 flex flex-col mt-4 space-y-2 px-2">
+    <!-- Dashboard -->
+    <a 
+      routerLink="/dashboard" 
+      class="block p-4 text-gray-800 hover:text-sky-500 transition-colors animate-click relative animate-underline-hover"
+      (click)="onDashboardClick()"
+    >
+      <span class="border-l-4 absolute left-0 top-0 bottom-0" 
+            [ngClass]="{
+              'border-sky-500 animate-border': activeMenu === 'dashboard'
+            }"></span>
+      Dashboard
+      <span class="absolute bottom-0 left-0 right-0 h-1 bg-sky-500" 
+            [ngClass]="{
+              'animate-border': activeMenu === 'dashboard'
+            }"
+            *ngIf="activeMenu === 'dashboard'"></span>
+    </a>
+
+    <!-- Pendataan (Expandable Menu) -->
+    <div>
+      <button 
+        (click)="onPendataanClick()"
+        class="w-full flex justify-between items-center p-4 text-gray-800 hover:text-sky-500 transition-colors animate-click relative animate-underline-hover"
+      >
+        <span class="border-l-4 absolute left-0 top-0 bottom-0" 
+              [ngClass]="{
+                'border-sky-500 animate-border': activeMenu === 'pendataan'
+              }"></span>
+        <span>Pendataan</span>
+        <svg class="h-4 w-4 transform transition-transform duration-300" [ngClass]="{'rotate-90': pendataanOpen}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
+        <span class="absolute bottom-0 left-0 right-0 h-1 bg-sky-500" 
+              [ngClass]="{
+                'animate-border': activeMenu === 'pendataan'
+              }"
+              *ngIf="activeMenu === 'pendataan'"></span>
+      </button>
+
+      <!-- Sub-menu Status (dengan animasi smooth) -->
+      <div 
+        *ngIf="pendataanOpen" 
+        class="flex flex-col pl-6 overflow-hidden animate-slide-down"
+      >
+        <a 
+          routerLink="/pendataan" 
+          class="block p-2 text-gray-700 hover:text-sky-500 transition-colors animate-click relative animate-underline-hover"
+          [ngClass]="{'animate-blink': blinkingMenu === 'status'}"
+          (click)="onStatusClick()"
+        >
+          <span class="border-l-4 absolute left-0 top-0 bottom-0" 
+                [ngClass]="{
+                  'border-sky-500 animate-border': activeMenu === 'status'
+                }"></span>
+          Status
+          <span class="absolute bottom-0 left-0 right-0 h-1 bg-sky-500" 
+                [ngClass]="{
+                  'animate-border': activeMenu === 'status'
+                }"
+                *ngIf="activeMenu === 'status'"></span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Garis pembatas di bawah menu -->
+  <hr class="border-gray-300 mt-4">
+
+  <!-- Footer: User Profile -->
+  <div class="p-4 flex items-center">
+    <img src="assets/admin.png" alt="User Avatar" class="h-10 w-10 rounded-full mr-3">
+    <div>
+      <p class="text-gray-800 font-semibold">Chan</p>
+      <p class="text-gray-500 text-sm">Administrator</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,213 @@
+<div class="flex-1 bg-gray-100 min-h-screen">
+  <!-- Header/Jumbotron -->
+  <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-8 px-6 rounded-2xl shadow-lg">
+    <h1 class="text-4xl font-bold mb-2">Dashboard Pendataan</h1>
+    <p class="text-blue-100">Selamat datang di sistem pendataan Polres - Pantau status dan statistik pendataan Anda</p>
+  </div>
+
+  <!-- Main Content -->
+  <div class="p-6">
+    <!-- Toggle Filter Button -->
+    <div class="flex justify-end mb-4">
+      <button 
+        (click)="toggleFilter()" 
+        class="inline-flex items-center gap-2 bg-white text-sky-500 font-semibold py-2 px-4 text-sm rounded-lg hover:bg-sky-50 transition-colors border border-sky-300 shadow">
+        <svg class="h-5 w-5 transition-transform duration-300" [class.rotate-180]="showFilter" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+        </svg>
+        <span>{{ showFilter ? 'Sembunyikan' : 'Tampilkan' }} Filter</span>
+      </button>
+    </div>
+
+    <!-- Filter/Aksi Section with Animation -->
+    <div 
+      class="bg-white rounded-2xl shadow-lg p-6 transition-all duration-300 ease-in-out overflow-hidden mb-6" 
+      [class.max-h-0]="!showFilter"
+      [class.max-h-96]="showFilter"
+      [class.opacity-0]="!showFilter"
+      [class.opacity-100]="showFilter"
+      [class.invisible]="!showFilter"
+      [class.visible]="showFilter">
+      <h2 class="text-xl font-bold text-gray-800 mb-4">Filter & Aksi</h2>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+        <!-- Pilih Kantor -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Kantor</label>
+          <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option>Pilih Kantor</option>
+            <option>Kantor Pusat</option>
+            <option>Kantor Cabang</option>
+          </select>
+        </div>
+
+        <!-- Pilih Tahun -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Tahun</label>
+          <select [(ngModel)]="selectedYear" (ngModelChange)="onYearChange()" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="">Pilih Tahun</option>
+            <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+          </select>
+        </div>
+
+        <!-- Pilih Bulan -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Bulan</label>
+          <select [(ngModel)]="selectedMonth" (ngModelChange)="onMonthChange()" [disabled]="!selectedYear" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500 disabled:bg-gray-100 disabled:cursor-not-allowed">
+            <option value="">Pilih Bulan</option>
+            <option *ngFor="let month of months" [value]="month.value">{{ month.name }}</option>
+          </select>
+        </div>
+
+        <!-- Pilih Hari -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Hari</label>
+          <select [(ngModel)]="selectedDay" [disabled]="!selectedYear || !selectedMonth" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500 disabled:bg-gray-100 disabled:cursor-not-allowed">
+            <option value="">Pilih Hari</option>
+            <option *ngFor="let day of days" [value]="day">{{ day }}</option>
+          </select>
+        </div>
+
+        <!-- Tombol Terapkan -->
+        <div>
+          <button class="w-full bg-sky-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-sky-600 transition-colors">
+            Terapkan
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status Ringkasan Aktif (3 Kolom) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <!-- Kantor Aktif -->
+      <div class="bg-white rounded-2xl shadow-lg p-4">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-semibold text-gray-600">Kantor Aktif</h3>
+          <svg class="h-5 w-5 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+            <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <p class="text-2xl font-bold text-gray-800">Kantor Pusat</p>
+        <p class="text-xs text-gray-500 mt-2">Status: Aktif</p>
+      </div>
+
+      <!-- Periode Aktif -->
+      <div class="bg-white rounded-2xl shadow-lg p-4">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-semibold text-gray-600">Periode Aktif</h3>
+          <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v2h16V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <p class="text-2xl font-bold text-gray-800">{{ getFormattedPeriod() }}</p>
+        <p class="text-xs text-gray-500 mt-2">Status: {{ selectedYear ? 'Terpilih' : 'Aktif (Hari ini)' }}</p>
+      </div>
+
+      <!-- Sinkron Terakhir -->
+      <div class="bg-white rounded-2xl shadow-lg p-4">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-semibold text-gray-600">Sinkron Terakhir</h3>
+          <svg class="h-5 w-5 text-orange-500" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 1119.778 1.456 1 1 0 11-1.986-.326A5.002 5.002 0 105.545 2.575V5a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <p class="text-2xl font-bold text-gray-800">10:30 AM</p>
+        <p class="text-xs text-gray-500 mt-2">Hari ini</p>
+      </div>
+    </div>
+
+    <!-- Statistik Radio (3 Kotak: Ready, Open, Close) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Ready -->
+      <div class="bg-white rounded-2xl shadow-lg p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-gray-800">Ready</h3>
+          <div class="bg-green-100 rounded-full p-3 shadow-md">
+            <svg class="h-6 w-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+        </div>
+        <p class="text-4xl font-bold text-green-600 mb-2">{{ readyCount | number }}</p>
+        <p class="text-sm text-gray-600">Radio Siap</p>
+        <div class="mt-4 pt-4 border-t border-gray-200">
+          <p class="text-xs text-gray-500">Persentase: <span class="font-semibold text-green-600">{{ readyPercentage }}%</span></p>
+        </div>
+      </div>    
+      <!-- Open -->
+      <div class="bg-white rounded-2xl shadow-lg p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-gray-800">Open</h3>
+          <div class="bg-blue-100 rounded-full p-3 shadow-md">
+            <svg class="h-6 w-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+            </svg>
+          </div>
+        </div>
+        <p class="text-4xl font-bold text-blue-600 mb-2">{{ openCount | number }}</p>
+        <p class="text-sm text-gray-600">Radio yang sedang digunakan</p>
+        <div class="mt-4 pt-4 border-t border-gray-200">
+          <p class="text-xs text-gray-500">Persentase: <span class="font-semibold text-blue-600">{{ openPercentage }}%</span></p>
+        </div>
+      </div>
+
+      <!-- Close -->
+      <div class="bg-white rounded-2xl shadow-lg p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-gray-800">Close</h3>
+          <div class="bg-red-100 rounded-full p-3 shadow-md">
+            <svg class="h-6 w-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+        </div>
+        <p class="text-4xl font-bold text-red-600 mb-2">{{ closeCount | number }}</p>
+        <p class="text-sm text-gray-600">Radio Rusak</p>
+        <div class="mt-4 pt-4 border-t border-gray-200">
+          <p class="text-xs text-gray-500">Persentase: <span class="font-semibold text-red-600">{{ closePercentage }}%</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- List Open dengan Detail Kode dan Petugas -->
+    <div class="mt-8 bg-white rounded-2xl shadow-lg p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-2xl font-bold text-gray-800">Radio Sedang Digunakan (Open)</h3>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-blue-100 text-blue-800">
+          {{ openCount }} Data
+        </span>
+      </div>
+
+      <!-- List Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-gray-100 border-b-2 border-gray-300">
+            <tr>
+              <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">No</th>
+              <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Kode Barang</th>
+              <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Nama Petugas</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            <!-- Data Open (maksimal 5) -->
+            <tr *ngFor="let item of openData.slice(0, 5)" class="hover:bg-gray-50 transition-colors">
+              <td class="px-4 py-3 text-sm text-gray-800">{{ item.no }}</td>
+              <td class="px-4 py-3 text-sm font-semibold text-gray-800">{{ item.kodaBarang }}</td>
+              <td class="px-4 py-3 text-sm text-gray-600">{{ item.petugasMemakai }}</td>
+            </tr>
+            <!-- Jika tidak ada data -->
+            <tr *ngIf="openData.length === 0">
+              <td colspan="3" class="px-4 py-6 text-center text-gray-500">Tidak ada data radio yang sedang digunakan</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Info Tambahan -->
+      <div class="mt-4 text-xs text-gray-500">
+        <p *ngIf="openData.length > 5">Menampilkan 5 dari {{ openData.length }} data</p>
+        <p *ngIf="openData.length <= 5">Menampilkan {{ openData.length }} dari {{ openData.length }} data</p>
+      </div>
+    </div>
+  </div>
+</div>
